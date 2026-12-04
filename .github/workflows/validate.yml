@@ -53,7 +53,10 @@ jobs:
           python - "$RUNNER_TEMP/findings.json" <<'PY'
           import json,sys
           findings=json.load(open(sys.argv[1]))
-          allowed={"terminal-bench/task-fields","terminal-bench/task-package-name"}
-          unexpected=[f for f in findings if f["rule"] not in allowed]
+          allowed={("terminal-bench/task-fields", f"Missing required [metadata].{field}.")
+                   for field in ("author_name","author_email","author_github","expert_time_estimate_hours")}
+          allowed.add(("terminal-bench/task-package-name",
+                       '[task] name = "trace2bench/hbm-watermark"; expected "terminal-bench/hbm-watermark".'))
+          unexpected=[f for f in findings if (f["rule"], f["message"]) not in allowed]
           assert not unexpected, unexpected
           PY

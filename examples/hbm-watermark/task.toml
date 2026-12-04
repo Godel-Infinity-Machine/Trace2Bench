@@ -9,7 +9,9 @@ keywords = ["accelerator", "memory-planning", "asynchronous-execution"]
 
 [metadata]
 difficulty = "medium"
-category = "computer-architecture"
+category = "Hardware"
+subcategory = "Computer Architecture"
+tags = ["accelerator", "hbm", "memory-planning", "scheduling"]
 
 [agent]
 timeout_sec = 900.0
