@@ -1,0 +1,44 @@
+name: Validate authoring example
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay recorded failure and grading controls
+        run: python examples/replay.py
+      - name: Install reviewed Harbor and Roller versions
+        run: |
+          python -m pip install "harbor @ git+https://github.com/harbor-framework/harbor@e4f44eea8e64182bc86172d081b8e7269bfefad1" roller-agent==0.8.0
+      - name: Exercise native session import with Roller's own test fixtures
+        run: |
+          git init "$RUNNER_TEMP/roller"
+          git -C "$RUNNER_TEMP/roller" fetch --depth=1 https://github.com/Valen-Team/Roller 81e23786940898edfe55c04d30cf9d17260a7a31
+          git -C "$RUNNER_TEMP/roller" checkout --detach FETCH_HEAD
+          cd "$RUNNER_TEMP/roller/tests"
+          python -m unittest test_importer.ImporterTests.test_claude_session_becomes_a_sample test_importer.ImporterTests.test_codex_discovery
+      - name: Build images and grade oracle and nop in fresh Harbor trials
+        run: |
+          for agent in oracle nop; do
+            harbor run -p examples/recover-blobs -a "$agent" --jobs-dir "$RUNNER_TEMP/jobs" --job-name "$agent"
+            python - "$RUNNER_TEMP/jobs/$agent" "$agent" <<'PY'
+          import json, sys
+          from pathlib import Path
+          records = list(Path(sys.argv[1]).glob("*/result.json"))
+          assert len(records) == 1, records
+          trial = json.loads(records[0].read_text())
+          assert trial["exception_info"] is None, trial["exception_info"]
+          assert trial["verifier_result"]["rewards"]["reward"] == int(sys.argv[2] == "oracle"), trial["verifier_result"]
+          PY
+          done

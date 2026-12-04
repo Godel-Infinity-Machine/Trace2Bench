@@ -1,0 +1,4 @@
+Trace2Bench
+Copyright 2026 Trace2Bench contributors
+
+The captured version.py payload in examples/recover-blobs/environment/receipts/version.json is from Valen-Team/Roller, licensed under Apache-2.0, at Git blob 777f190df03d48e701d05325d5765e8d520ecaa4. The other receipt payloads are original test controls.

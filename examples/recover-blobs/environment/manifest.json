@@ -1,0 +1,6 @@
+{
+  "version.json": "src/roller/version.py",
+  "notes.json": "release/notes.txt",
+  "cache.json": "fixture/data.bin",
+  "empty.json": "fixture/empty"
+}

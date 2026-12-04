@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh//",
+    "encoding": "base64",
+    "sha": "cf0d09e2fed16dfbe7328c346ef5ce33c0c9a2d6"
+  },
+  "isError": false
+}

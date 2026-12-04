@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "__version__ = \"0.8.0\"\n",
+    "encoding": "utf-8",
+    "sha": "777f190df03d48e701d05325d5765e8d520ecaa4",
+    "display_url": "https://github.com/Valen-Team/Roller/blob/main/src/roller/version.py",
+    "display_title": "version.py"
+  },
+  "isError": false
+}
