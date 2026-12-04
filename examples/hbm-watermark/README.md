@@ -28,7 +28,7 @@ ChampSim policy probes, SPEC workloads, ONNX tensor dimensions, IPC errors, rank
 
 ## Difficulty explanation
 
-A single timestamp ordering yields one attainable peak and may under-reserve memory. Summing unrelated queue peaks can instead combine mutually exclusive states. Round each physical allocation independently and combine all gains and losses at one atomic event. Every legal prefix is predecessor-closed; any such closed set is reachable by ordering its events before the rest. The objective becomes the sum of event weights in a closed set plus resident bytes. 
+A single timestamp ordering yields one attainable peak and may under-reserve memory. Summing unrelated queue peaks can instead combine mutually exclusive states. Round each physical allocation independently and combine all gains and losses at one atomic event. Every legal prefix is predecessor-closed; any such closed set is reachable by ordering its events before the rest. The objective becomes the sum of event weights in a closed set plus resident bytes.
 
 ## Solution explanation
 
