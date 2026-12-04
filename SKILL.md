@@ -29,4 +29,4 @@ Run oracle, nop, partial, alternative-correct and representative incorrect trial
 
 Record the evidence, change, rerun and residual uncertainty. Change this skill only for a transferable defect witnessed during use. Commit the smallest correction and cite its validation. Return evidence notes for the author: origin and rights, before/after, value, proposed boundaries, scoring rationale, competing solutions, trial links and unresolved risks. The author owns the first and final drafts of the proposal, instruction and PR, understands the code and discloses agent/model assistance. Obtain specific authorization before external submission.
 
-See the [worked evidence slice](examples/evidence.md) for a case that passed local checks and was screened out for an upstream proposal.
+For research-reference validation, label observed agent failures, constructed negative controls and absent historical evidence separately. Record whether an independent agent actually ran inside Harbor or its independently produced artifact was replayed there. Report each unexpected verifier outcome with its correction and rerun. See the [HBM quality report](examples/hbm-watermark/README.md).

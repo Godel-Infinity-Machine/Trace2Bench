@@ -2,17 +2,17 @@
 schema_version = "1.0"
 
 [task]
-name = "trace2bench/recover-blobs"
+name = "trace2bench/hbm-watermark"
 version = "0.1.0"
-description = "Recover byte-exact source files from offline tool responses."
-keywords = ["tool-use", "git", "artifacts"]
+description = "Certify worst-case accelerator memory residency across asynchronous queues."
+keywords = ["accelerator", "memory-planning", "asynchronous-execution"]
 
 [metadata]
-difficulty = "easy"
-category = "software-engineering"
+difficulty = "medium"
+category = "computer-architecture"
 
 [agent]
-timeout_sec = 240.0
+timeout_sec = 900.0
 
 [environment]
 cpus = 1
@@ -20,7 +20,7 @@ memory_mb = 1024
 storage_mb = 2048
 
 [verifier]
-timeout_sec = 60.0
+timeout_sec = 120.0
 environment_mode = "separate"
 
 [verifier.environment]

@@ -40,4 +40,4 @@ Inspect each trial's exception_info, verifier reward and trajectory. Preserve re
 | [Terminal-Bench](https://github.com/harbor-framework/terminal-bench/tree/b96400ff726b52456e01faff34bede711924d41f) | contribution policy, tasks, prompts, dataset manifest, lint and CI | Owns contribution decisions and review standards. |
 | [AgentsView](https://github.com/kenn-io/agentsview) | Optional session discovery | No runtime dependency. |
 
-The four core projects and Harbor's skills catalog use Apache-2.0. AgentsView uses MIT. This project uses Apache-2.0. The public receipt's tiny upstream source payload is attributed in NOTICE. The five-step method is credited to 一只bencher, [大bench时代生存指南](https://mp.weixin.qq.com/s/EOcWxAN8fbwHqzJKLchEeg). The supplied PDF stays with its owner.
+The four core projects and Harbor's skills catalog use Apache-2.0. AgentsView uses MIT. This project uses Apache-2.0. The five-step method is credited to 一只bencher, [大bench时代生存指南](https://mp.weixin.qq.com/s/EOcWxAN8fbwHqzJKLchEeg). The supplied PDF stays with its owner.

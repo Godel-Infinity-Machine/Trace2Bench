@@ -16,22 +16,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Replay recorded failure and grading controls
-        run: python examples/replay.py
-      - name: Install reviewed Harbor and Roller versions
+      - name: Check HBM oracle against independent exact truth
+        run: python validation/check_hbm.py
+      - name: Install reviewed Harbor revision
         run: |
-          python -m pip install "harbor @ git+https://github.com/harbor-framework/harbor@e4f44eea8e64182bc86172d081b8e7269bfefad1" roller-agent==0.8.0
-      - name: Exercise native session import with Roller's own test fixtures
-        run: |
-          git init "$RUNNER_TEMP/roller"
-          git -C "$RUNNER_TEMP/roller" fetch --depth=1 https://github.com/Valen-Team/Roller 81e23786940898edfe55c04d30cf9d17260a7a31
-          git -C "$RUNNER_TEMP/roller" checkout --detach FETCH_HEAD
-          cd "$RUNNER_TEMP/roller/tests"
-          python -m unittest test_importer.ImporterTests.test_claude_session_becomes_a_sample test_importer.ImporterTests.test_codex_discovery
+          python -m pip install "harbor @ git+https://github.com/harbor-framework/harbor@e4f44eea8e64182bc86172d081b8e7269bfefad1"
       - name: Build images and grade oracle and nop in fresh Harbor trials
         run: |
           for agent in oracle nop; do
-            harbor run -p examples/recover-blobs -a "$agent" --jobs-dir "$RUNNER_TEMP/jobs" --job-name "$agent"
+            harbor run -p examples/hbm-watermark -a "$agent" --jobs-dir "$RUNNER_TEMP/jobs" --job-name "$agent"
             python - "$RUNNER_TEMP/jobs/$agent" "$agent" <<'PY'
           import json, sys
           from pathlib import Path
@@ -42,3 +35,25 @@ jobs:
           assert trial["verifier_result"]["rewards"]["reward"] == int(sys.argv[2] == "oracle"), trial["verifier_result"]
           PY
           done
+      - name: Independent solution and invalid controls in the offline verifier
+        run: python validation/container_controls.py
+      - name: Official dataset lint report
+        run: |
+          git init "$RUNNER_TEMP/terminal-bench"
+          git -C "$RUNNER_TEMP/terminal-bench" fetch --depth=1 https://github.com/harbor-framework/terminal-bench b96400ff726b52456e01faff34bede711924d41f
+          git -C "$RUNNER_TEMP/terminal-bench" checkout --detach FETCH_HEAD
+          cp -r examples/hbm-watermark "$RUNNER_TEMP/terminal-bench/tasks/hbm-watermark"
+          cd "$RUNNER_TEMP/terminal-bench"
+          set +e
+          harbor lint --dangerously-trust-dataset --output-format json tasks/hbm-watermark > "$RUNNER_TEMP/findings.json"
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+          cat "$RUNNER_TEMP/findings.json"
+          python - "$RUNNER_TEMP/findings.json" <<'PY'
+          import json,sys
+          findings=json.load(open(sys.argv[1]))
+          allowed={"terminal-bench/task-fields","terminal-bench/task-package-name"}
+          unexpected=[f for f in findings if f["rule"] not in allowed]
+          assert not unexpected, unexpected
+          PY

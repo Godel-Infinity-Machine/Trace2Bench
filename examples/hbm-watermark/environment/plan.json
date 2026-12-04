@@ -1,0 +1,38 @@
+{
+  "queues": [
+    [
+      "load-a",
+      "handoff",
+      "release-b"
+    ],
+    [
+      "load-c",
+      "release-c"
+    ]
+  ],
+  "waits": [
+    [
+      "load-a",
+      "load-c"
+    ]
+  ],
+  "page_bytes": 64,
+  "resident_bytes": 32,
+  "buffers": [
+    {
+      "bytes": 65,
+      "alloc": "load-a",
+      "free": "handoff"
+    },
+    {
+      "bytes": 17,
+      "alloc": "handoff",
+      "free": "release-b"
+    },
+    {
+      "bytes": 33,
+      "alloc": "load-c",
+      "free": "release-c"
+    }
+  ]
+}
